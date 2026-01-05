@@ -1,0 +1,53 @@
+# Test BGE-M3 Embedding API Endpoints
+
+### Get root information
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+###
+
+### Health check
+GET http://127.0.0.1:8000/health
+Accept: application/json
+
+###
+
+### Generate embedding - short text
+POST http://127.0.0.1:8000/embed
+Content-Type: application/json
+
+{
+  "sentence": "This is a test sentence for embedding generation."
+}
+
+###
+
+### Generate embedding - longer text
+POST http://127.0.0.1:8000/embedding
+Content-Type: application/json
+
+{
+  "sentence": "Machine learning is transforming the world by enabling computers to learn from data and make intelligent decisions. The BGE-M3 model is a powerful embedding model that can process long texts up to 8192 tokens, making it ideal for various natural language processing tasks including semantic search, document retrieval, and text similarity analysis."
+}
+
+###
+
+### Test with empty sentence (should fail)
+POST http://127.0.0.1:8000/embed
+Content-Type: application/json
+
+{
+  "sentence": ""
+}
+
+###
+
+### Test with whitespace only (should fail)
+POST http://127.0.0.1:8000/embed
+Content-Type: application/json
+
+{
+  "sentence": "   "
+}
+
+###

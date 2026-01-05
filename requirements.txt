@@ -1,0 +1,33 @@
+# FastAPI and ASGI server
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+pydantic==2.6.1
+pydantic-settings==2.1.0
+
+# BGE-M3 Model and dependencies
+FlagEmbedding==1.2.10
+sentence-transformers==2.3.1
+transformers==4.37.2
+
+# PyTorch (CPU version - for GPU, see instructions below)
+torch==2.2.0
+torchvision==0.17.0
+torchaudio==2.2.0
+
+# Additional ML dependencies
+numpy==1.26.4
+scipy==1.12.0
+scikit-learn==1.4.0
+
+# HTTP and data processing
+httpx==0.26.0
+python-multipart==0.0.7
+
+# Logging and monitoring
+python-json-logger==2.0.7
+
+# For GPU support, replace the torch lines above with:
+# --extra-index-url https://download.pytorch.org/whl/cu118
+# torch==2.2.0+cu118
+# torchvision==0.17.0+cu118
+# torchaudio==2.2.0+cu118
